@@ -1,0 +1,22 @@
+🎯 NEW INTAKE FORM SUBMITTED
+============================
+
+Customer: <%= @order.customer_name %>
+Email: <%= @order.email %>
+Order ID: <%= @order.id %>
+Submitted: <%= @order.intake_submitted_at.strftime("%B %d, %Y at %I:%M %p") %>
+
+QUICK SUMMARY
+-------------
+Name: <%= @intake_form.full_name %>
+Location: <%= @intake_form.location %>
+Union Status: <%= @intake_form.union_status ? "Yes" : "No" %>
+
+ACTING GOALS
+------------
+<%= @intake_form.acting_goals %>
+
+View full intake form:
+<%= @admin_url %>
+
+Time to create their Blueprint! 🎬

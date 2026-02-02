@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Casting Blueprint - Intake Form</title>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #1a1a1a;
+      border-radius: 8px;
+      padding: 40px;
+      box-shadow: 0 4px 20px rgba(212, 168, 83, 0.1);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-bottom: 30px;
+      border-bottom: 2px solid #d4a853;
+    }
+
+    .header h1 {
+      color: #d4a853;
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      color: #999;
+      font-size: 14px;
+    }
+
+    .form-section {
+      margin-bottom: 40px;
+    }
+
+    .form-section h2 {
+      color: #d4a853;
+      font-size: 24px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #333;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #d4a853;
+      font-weight: 500;
+    }
+
+    label .required {
+      color: #ff6b6b;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    textarea {
+      width: 100%;
+      padding: 12px;
+      background: #0a0a0a;
+      border: 1px solid #333;
+      border-radius: 4px;
+      color: #e0e0e0;
+      font-size: 16px;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #d4a853;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-right: 10px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .checkbox-group label {
+      margin-bottom: 0;
+      flex: 1;
+    }
+
+    .file-input {
+      padding: 20px;
+      background: #0a0a0a;
+      border: 2px dashed #333;
+      border-radius: 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.3s;
+    }
+
+    .file-input:hover {
+      border-color: #d4a853;
+    }
+
+    .file-input input[type="file"] {
+      display: none;
+    }
+
+    .file-label {
+      color: #999;
+      cursor: pointer;
+    }
+
+    .file-label:hover {
+      color: #d4a853;
+    }
+
+    .help-text {
+      font-size: 14px;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    .submit-btn {
+      background: #d4a853;
+      color: #0a0a0a;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 4px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 20px;
+      transition: opacity 0.3s;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.9;
+    }
+
+    .error-message {
+      background: #ff6b6b;
+      color: white;
+      padding: 15px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+
+    .error-message ul {
+      margin-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Casting Blueprint Intake Form</h1>
+      <p>This information will help us create your personalized career blueprint</p>
+    </div>
+
+    <% if @intake_form.errors.any? %>
+      <div class="error-message">
+        <h3>Please fix the following errors:</h3>
+        <ul>
+          <% @intake_form.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with model: @intake_form, url: intake_form_path(token: params[:token]), multipart: true do |form| %>
+
+      <!-- Basic Information -->
+      <div class="form-section">
+        <h2>Basic Information</h2>
+
+        <div class="form-group">
+          <%= form.label :full_name do %>
+            Full Name <span class="required">*</span>
+          <% end %>
+          <%= form.text_field :full_name, required: true %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :email do %>
+            Email Address <span class="required">*</span>
+          <% end %>
+          <%= form.email_field :email, required: true %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :phone do %>
+            Phone Number <span class="required">*</span>
+          <% end %>
+          <%= form.tel_field :phone, required: true %>
+          <p class="help-text">Format: (555) 123-4567</p>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :location do %>
+            Current Location <span class="required">*</span>
+          <% end %>
+          <%= form.text_field :location, placeholder: "e.g., Los Angeles, CA", required: true %>
+        </div>
+      </div>
+
+      <!-- Acting Background -->
+      <div class="form-section">
+        <h2>Your Acting Journey</h2>
+
+        <div class="form-group">
+          <%= form.label :acting_goals do %>
+            What are your primary acting goals? <span class="required">*</span>
+          <% end %>
+          <%= form.text_area :acting_goals, placeholder: "e.g., Book a recurring role on a network TV series, transition from theater to film, get representation...", required: true %>
+          <p class="help-text">Be specific about what you want to achieve in the next 6-12 months</p>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :special_skills %>
+            Special Skills
+          <% end %>
+          <%= form.text_area :special_skills, placeholder: "e.g., Stage combat, horseback riding, fluent in Spanish, stand-up comedy, gymnastics..." %>
+          <p class="help-text">List any special skills that could set you apart in auditions</p>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :current_representation %>
+            Current Representation
+          <% end %>
+          <%= form.text_area :current_representation, placeholder: "e.g., Represented by XYZ Talent Agency, self-represented, actively seeking representation..." %>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <%= form.check_box :union_status %>
+          <%= form.label :union_status, "I am a union member (SAG-AFTRA, AEA, etc.)" %>
+        </div>
+      </div>
+
+      <!-- File Uploads -->
+      <div class="form-section">
+        <h2>Materials</h2>
+
+        <div class="form-group">
+          <%= form.label :headshots do %>
+            Headshots (up to 5) <span class="required">*</span>
+          <% end %>
+          <div class="file-input">
+            <%= form.file_field :headshots, multiple: true, accept: "image/png,image/jpeg,image/jpg", id: "headshots-input" %>
+            <label for="headshots-input" class="file-label">
+              Click to upload your headshots (JPG, PNG - max 5MB each)
+            </label>
+          </div>
+          <p class="help-text">Upload your current professional headshots</p>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :resume do %>
+            Resume (PDF) <span class="required">*</span>
+          <% end %>
+          <div class="file-input">
+            <%= form.file_field :resume, accept: "application/pdf", id: "resume-input" %>
+            <label for="resume-input" class="file-label">
+              Click to upload your resume (PDF - max 10MB)
+            </label>
+          </div>
+          <p class="help-text">Your acting resume in PDF format</p>
+        </div>
+      </div>
+
+      <%= form.submit "Submit Intake Form", class: "submit-btn" %>
+    <% end %>
+  </div>
+
+  <script>
+    // Show selected file names
+    document.getElementById('headshots-input').addEventListener('change', function(e) {
+      const fileCount = e.target.files.length;
+      const label = e.target.nextElementSibling;
+      if (fileCount > 0) {
+        label.textContent = `${fileCount} file${fileCount > 1 ? 's' : ''} selected`;
+      }
+    });
+
+    document.getElementById('resume-input').addEventListener('change', function(e) {
+      const fileName = e.target.files[0]?.name;
+      const label = e.target.nextElementSibling;
+      if (fileName) {
+        label.textContent = `Selected: ${fileName}`;
+      }
+    });
+  </script>
+</body>
+</html>

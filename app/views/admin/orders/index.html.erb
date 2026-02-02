@@ -1,0 +1,161 @@
+<style>
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+
+  .page-header h2 {
+    font-size: 28px;
+    color: #333;
+  }
+
+  .filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .filter-btn {
+    padding: 10px 20px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #333;
+    transition: all 0.3s;
+  }
+
+  .filter-btn:hover,
+  .filter-btn.active {
+    background: #d4a853;
+    color: #0a0a0a;
+    border-color: #d4a853;
+  }
+
+  .orders-table {
+    width: 100%;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .orders-table table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .orders-table th {
+    background: #0a0a0a;
+    color: #d4a853;
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+  }
+
+  .orders-table td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+  }
+
+  .orders-table tr:hover {
+    background: #f9f9f9;
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .status-payment_completed { background: #e3f2fd; color: #1976d2; }
+  .status-intake_pending { background: #fff3e0; color: #f57c00; }
+  .status-intake_submitted { background: #f3e5f5; color: #7b1fa2; }
+  .status-blueprint_uploaded { background: #e8f5e9; color: #388e3c; }
+  .status-delivered { background: #c8e6c9; color: #2e7d32; }
+  .status-refunded { background: #ffebee; color: #c62828; }
+
+  .view-btn {
+    background: #d4a853;
+    color: #0a0a0a;
+    padding: 8px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: opacity 0.3s;
+  }
+
+  .view-btn:hover {
+    opacity: 0.8;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #999;
+  }
+
+  .empty-state-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+  }
+</style>
+
+<div class="page-header">
+  <h2>Orders</h2>
+</div>
+
+<div class="filters">
+  <%= link_to "All", admin_orders_path, class: "filter-btn #{'active' unless params[:status]}" %>
+  <%= link_to "Intake Pending", admin_orders_path(status: 'intake_pending'), class: "filter-btn #{'active' if params[:status] == 'intake_pending'}" %>
+  <%= link_to "Intake Submitted", admin_orders_path(status: 'intake_submitted'), class: "filter-btn #{'active' if params[:status] == 'intake_submitted'}" %>
+  <%= link_to "Blueprint Uploaded", admin_orders_path(status: 'blueprint_uploaded'), class: "filter-btn #{'active' if params[:status] == 'blueprint_uploaded'}" %>
+  <%= link_to "Delivered", admin_orders_path(status: 'delivered'), class: "filter-btn #{'active' if params[:status] == 'delivered'}" %>
+</div>
+
+<div class="orders-table">
+  <% if @orders.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Customer</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th>Amount</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @orders.each do |order| %>
+          <tr>
+            <td><strong>#<%= order.id %></strong></td>
+            <td><%= order.customer_name %></td>
+            <td><%= order.email %></td>
+            <td>
+              <span class="status-badge status-<%= order.status %>">
+                <%= order.status.humanize %>
+              </span>
+            </td>
+            <td>$<%= '%.2f' % (order.amount_cents / 100.0) %></td>
+            <td><%= order.created_at.strftime("%b %d, %Y") %></td>
+            <td>
+              <%= link_to "View", admin_order_path(order), class: "view-btn" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <div class="empty-state">
+      <div class="empty-state-icon">📭</div>
+      <p>No orders found</p>
+    </div>
+  <% end %>
+</div>

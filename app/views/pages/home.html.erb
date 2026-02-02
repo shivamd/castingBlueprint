@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Casting Blueprint - Your Personalized Acting Career Strategy</title>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0a0a;
+      color: #e0e0e0;
+      line-height: 1.6;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      color: #d4a853;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 24px;
+      color: #999;
+      margin-bottom: 40px;
+      max-width: 700px;
+    }
+
+    .checkout-form {
+      background: #1a1a1a;
+      padding: 40px;
+      border-radius: 8px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 4px 20px rgba(212, 168, 83, 0.2);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      color: #d4a853;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 15px;
+      background: #0a0a0a;
+      border: 1px solid #333;
+      border-radius: 4px;
+      color: #e0e0e0;
+      font-size: 16px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #d4a853;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 18px;
+      background: #d4a853;
+      color: #0a0a0a;
+      border: none;
+      border-radius: 4px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: opacity 0.3s;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.9;
+    }
+
+    .price {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .price-amount {
+      font-size: 48px;
+      color: #d4a853;
+      font-weight: bold;
+    }
+
+    .price-label {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .features {
+      margin-top: 30px;
+      padding-top: 30px;
+      border-top: 1px solid #333;
+    }
+
+    .features ul {
+      list-style: none;
+      text-align: left;
+    }
+
+    .features li {
+      padding: 10px 0;
+      color: #999;
+    }
+
+    .features li:before {
+      content: "✓";
+      color: #d4a853;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>🎬 Casting Blueprint</h1>
+    <p>Get a personalized strategic roadmap for your acting career</p>
+
+    <div class="checkout-form">
+      <div class="price">
+        <div class="price-amount">$199</div>
+        <div class="price-label">One-time investment in your career</div>
+      </div>
+
+      <%= form_with url: checkout_path, method: :post do |form| %>
+        <div class="form-group">
+          <%= form.label :customer_name, "Your Name" %>
+          <%= form.text_field :customer_name, required: true, placeholder: "Jane Doe" %>
+        </div>
+
+        <div class="form-group">
+          <%= form.label :email, "Email Address" %>
+          <%= form.email_field :email, required: true, placeholder: "jane@example.com" %>
+        </div>
+
+        <%= form.submit "Get Your Blueprint", class: "submit-btn" %>
+      <% end %>
+
+      <div class="features">
+        <ul>
+          <li>Personalized market analysis</li>
+          <li>Strategic career roadmap</li>
+          <li>Actionable next steps</li>
+          <li>Industry positioning guidance</li>
+          <li>Delivered within 3-5 business days</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      padding: 20px;
+    }
+    .header {
+      background: #0a0a0a;
+      color: #d4a853;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .info-box {
+      background: #f5f5f5;
+      padding: 15px;
+      margin: 15px 0;
+      border-left: 4px solid #d4a853;
+    }
+    .cta-button {
+      display: inline-block;
+      background: #d4a853;
+      color: #0a0a0a;
+      padding: 12px 30px;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>🎯 New Intake Form Submitted</h2>
+  </div>
+
+  <div class="info-box">
+    <p><strong>Customer:</strong> <%= @order.customer_name %></p>
+    <p><strong>Email:</strong> <%= @order.email %></p>
+    <p><strong>Order ID:</strong> <%= @order.id %></p>
+    <p><strong>Submitted:</strong> <%= @order.intake_submitted_at.strftime("%B %d, %Y at %I:%M %p") %></p>
+  </div>
+
+  <h3>Quick Summary</h3>
+  <p><strong>Name:</strong> <%= @intake_form.full_name %></p>
+  <p><strong>Location:</strong> <%= @intake_form.location %></p>
+  <p><strong>Union Status:</strong> <%= @intake_form.union_status ? "Yes" : "No" %></p>
+
+  <h3>Acting Goals</h3>
+  <p><%= simple_format(@intake_form.acting_goals) %></p>
+
+  <p style="margin-top: 30px;">
+    <a href="<%= @admin_url %>" class="cta-button">View Full Intake Form</a>
+  </p>
+
+  <p><em>Time to create their Blueprint! 🎬</em></p>
+</body>
+</html>

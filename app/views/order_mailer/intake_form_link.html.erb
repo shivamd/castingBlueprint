@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .header {
+      background: #0a0a0a;
+      color: #d4a853;
+      padding: 30px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .content {
+      padding: 20px 0;
+    }
+    .cta-button {
+      display: inline-block;
+      background: #d4a853;
+      color: #0a0a0a;
+      padding: 15px 40px;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+    .footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #ddd;
+      font-size: 12px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Casting Blueprint</h1>
+  </div>
+
+  <div class="content">
+    <p>Hi <%= @order.customer_name %>,</p>
+
+    <p>Thank you for your purchase! Your Casting Blueprint journey begins now.</p>
+
+    <p>The next step is to complete your intake form so I can create your personalized blueprint. This form will take about 10-15 minutes and includes:</p>
+
+    <ul>
+      <li>Your acting background and training</li>
+      <li>Current representation and career goals</li>
+      <li>Special skills and physical stats</li>
+      <li>Upload your headshots and resume</li>
+    </ul>
+
+    <p style="text-align: center;">
+      <a href="<%= @intake_url %>" class="cta-button">Complete Your Intake Form</a>
+    </p>
+
+    <p><strong>This link expires in 7 days.</strong> If you need more time, just reply to this email.</p>
+
+    <p>Once you submit your intake form, I'll get to work creating your personalized Casting Blueprint. You'll receive it within 3-5 business days.</p>
+
+    <p>Looking forward to helping you take your acting career to the next level!</p>
+
+    <p>Best,<br>
+    <strong>Casting Blueprint Team</strong></p>
+  </div>
+
+  <div class="footer">
+    <p>You're receiving this email because you purchased a Casting Blueprint.</p>
+    <p>If you have questions, reply to this email.</p>
+  </div>
+</body>
+</html>
